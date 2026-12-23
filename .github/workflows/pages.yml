@@ -21,10 +21,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # This repo uses SHA-256 hashes, which checkout@v4 can't fetch by commit.
-          ref: ${{ github.ref }}
+      # This repo uses SHA-256 hashes, which actions/checkout@v4 can't fetch.
+      - name: Check out
+        run: git clone --depth 1 --branch "$GITHUB_REF_NAME" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY" .
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

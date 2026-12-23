@@ -110,7 +110,7 @@
   #answer {
     margin: 0.12em 0 0.2em;
     font-family: "Bowlby One", "Arial Black", system-ui, sans-serif;
-    font-size: clamp(4.5rem, min(33vw, 32vh), 15rem);
+    font-size: clamp(4.5rem, min(33vw, 24vh), 15rem);
     line-height: 1;
     text-shadow: 0.006em 0.006em 0 var(--shade), 0.012em 0.012em 0 var(--shade), 0.018em 0.018em 0 var(--shade), 0.024em 0.024em 0 var(--shade), 0.030em 0.030em 0 var(--shade), 0.036em 0.036em 0 var(--shade), 0.042em 0.042em 0 var(--shade), 0.048em 0.048em 0 var(--shade), 0.054em 0.054em 0 var(--shade), 0.060em 0.060em 0 var(--shade), 0.066em 0.066em 0 var(--shade);
   }
@@ -146,6 +146,15 @@
   }
   .unit span { font-size: 1rem; color: var(--muted); }
 
+  #note {
+    max-width: 46rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--rule);
+    font-size: 1.1rem;
+    text-wrap: pretty;
+  }
+
   footer { padding: 16px; font-size: 0.95rem; color: var(--muted); }
 
   @media (max-height: 480px) {
@@ -154,6 +163,7 @@
     #answer { font-size: 25vh; }
     #sub { font-size: 1.1rem; }
     #timer { margin-top: 0.4rem; }
+    #note { margin-top: 1rem; padding-top: 0.75rem; font-size: 1rem; }
     .unit b { font-size: 2rem; }
     footer { padding: 8px; }
     .slinger svg { width: 80px; }
@@ -234,6 +244,7 @@
     <div class="unit"><b id="m">00</b><span>min</span></div>
     <div class="unit"><b id="s">00</b><span>sec</span></div>
   </div>
+  <p id="note">Klaas was ontevreden, geen broodjes op woensdag, en er zijn collega's die vandaag hun laatste dag van het jaar vieren, dus hierbij, de limited edition vette nek woensdag</p>
 </main>
 <footer>Tijdzone: Europe/Amsterdam</footer>
 
