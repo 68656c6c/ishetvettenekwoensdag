@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is het vette nek woensdag?</title>
+<meta name="description" content="Is het vandaag vette nek woensdag? En zo niet, hoe lang nog?">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌶️</text></svg>">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff8ec" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1c18" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="fonts/bowlby-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-hyperlegible-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap;
+    src: url("fonts/atkinson-hyperlegible-400.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap;
+    src: url("fonts/atkinson-hyperlegible-700.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Bowlby One"; font-weight: 400; font-display: swap;
+    src: url("fonts/bowlby-one-400.woff2") format("woff2");
+  }
+
+  :root {
+    color-scheme: light dark;
+    --bg: #fff8ec;
+    --ink: #1d1d1b;
+    --muted: #63635d;
+    --rule: #e3d8c4;
+    --string: #8d8471;
+    --yes: #006847;
+    --yes-shade: #a9d3bd;
+    --no: #ce1126;
+    --no-shade: #f5c0b8;
+    --flag-red: #ae1c28;
+    --flag-white: #ffffff;
+    --flag-blue: #21468b;
+    --flag-shadow: rgb(60 40 10 / 0.28);
+    --snow: #a9c3d6;
+    --hat-line: #cdbfa8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1c18;
+      --ink: #f6efe1;
+      --muted: #a9b5ac;
+      --rule: #2b3d36;
+      --string: #6f8279;
+      --yes: #35c78a;
+      --yes-shade: #0d5038;
+      --no: #ff5c5f;
+      --no-shade: #6b1a24;
+      --flag-red: #c62b38;
+      --flag-white: #f3efe6;
+      --flag-blue: #3a66bd;
+      --flag-shadow: rgb(0 0 0 / 0.5);
+      --snow: #9fb8c2;
+      --hat-line: #a9b5ac;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+    line-height: 1.4;
+    text-align: center;
+    overflow-x: hidden;
+  }
+
+  /* Papel picado: every sheet is a Dutch flag. */
+  .slinger {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    padding-bottom: 12px;
+  }
+  .slinger svg {
+    flex: none;
+    width: clamp(96px, 13vw, 150px);
+    height: auto;
+    overflow: visible;
+  }
+  .sheet {
+    filter: drop-shadow(0 2px 2px var(--flag-shadow));
+    transform-origin: 60px 8px;
+    animation: sway 5s ease-in-out infinite alternate;
+  }
+  .slinger svg:nth-child(2n) .sheet { animation-duration: 6.2s; animation-delay: -2s; }
+  .slinger svg:nth-child(3n) .sheet { animation-duration: 5.6s; animation-delay: -3.5s; }
+  @keyframes sway { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+
+  main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  h1 { font-size: clamp(1.25rem, 3.4vw, 1.75rem); font-weight: 700; text-wrap: balance; }
+  #answer {
+    margin: 0.12em 0 0.2em;
+    font-family: "Bowlby One", "Arial Black", system-ui, sans-serif;
+    font-size: clamp(4.5rem, min(33vw, 32vh), 15rem);
+    line-height: 1;
+    text-shadow: 0.006em 0.006em 0 var(--shade), 0.012em 0.012em 0 var(--shade), 0.018em 0.018em 0 var(--shade), 0.024em 0.024em 0 var(--shade), 0.030em 0.030em 0 var(--shade), 0.036em 0.036em 0 var(--shade), 0.042em 0.042em 0 var(--shade), 0.048em 0.048em 0 var(--shade), 0.054em 0.054em 0 var(--shade), 0.060em 0.060em 0 var(--shade), 0.066em 0.066em 0 var(--shade);
+  }
+  #answer.yes { color: var(--yes); --shade: var(--yes-shade); animation: bounce 0.9s ease-in-out infinite alternate; }
+  #answer.no  { color: var(--no); --shade: var(--no-shade); }
+  @keyframes bounce { from { transform: rotate(-1deg); } to { transform: translateY(-12px) rotate(-3deg); } }
+
+  /* Winter extras, only shown in season (see script). */
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+  #snow[hidden], #hat[hidden] { display: none; }
+  #answer { position: relative; }
+  #answer:has(#hat:not([hidden])) { margin-top: 0.36em; }
+  #hat {
+    position: absolute;
+    width: 0.56em;
+    height: auto;
+    overflow: visible;
+    transform: rotate(-12deg);
+  }
+  #answer.no #hat { left: -0.1em; top: -0.2em; }
+  #answer.yes #hat { left: 0.2em; top: -0.2em; }
+
+  #sub { font-size: clamp(1.1rem, 3.2vw, 1.4rem); text-wrap: balance; }
+  #timer[hidden], .unit[hidden] { display: none; }
+  #timer { display: flex; justify-content: center; margin-top: 1rem; }
+  .unit { width: clamp(4rem, 20vw, 7.5rem); }
+  .unit:not([hidden]) ~ .unit { border-left: 2px solid var(--rule); }
+  .unit b {
+    display: block;
+    font-size: clamp(2.25rem, 9vw, 4rem);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit span { font-size: 1rem; color: var(--muted); }
+
+  footer { padding: 16px; font-size: 0.95rem; color: var(--muted); }
+
+  @media (max-height: 480px) {
+    main { padding-block: 0; }
+    h1 { font-size: 1.25rem; }
+    #answer { font-size: 25vh; }
+    #sub { font-size: 1.1rem; }
+    #timer { margin-top: 0.4rem; }
+    .unit b { font-size: 2rem; }
+    footer { padding: 8px; }
+    .slinger svg { width: 80px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #answer.yes, .sheet { animation: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <mask id="cut">
+      <!-- White stays, black is cut out of the paper. -->
+      <path fill="#fff" d="M6 8H114V84a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0a9 9 0 0 1-18 0Z"/>
+      <g fill="#000">
+        <g id="petals">
+          <ellipse cx="60" cy="35" rx="4" ry="7.5"/>
+          <ellipse cx="60" cy="59" rx="4" ry="7.5"/>
+          <ellipse cx="48" cy="47" rx="7.5" ry="4"/>
+          <ellipse cx="72" cy="47" rx="7.5" ry="4"/>
+        </g>
+        <use href="#petals" transform="rotate(45 60 47) translate(60 47) scale(.8) translate(-60 -47)"/>
+        <path d="M24 39l6 8-6 8-6-8ZM96 39l6 8-6 8-6-8Z"/>
+        <path d="M24 17l4 4-4 4-4-4ZM42 17l4 4-4 4-4-4ZM78 17l4 4-4 4-4-4ZM96 17l4 4-4 4-4-4Z"/>
+        <circle cx="15" cy="82" r="3"/><circle cx="33" cy="82" r="3"/><circle cx="51" cy="82" r="3"/>
+        <circle cx="69" cy="82" r="3"/><circle cx="87" cy="82" r="3"/><circle cx="105" cy="82" r="3"/>
+      </g>
+    </mask>
+    <symbol id="vlag" viewBox="0 0 120 96">
+      <g mask="url(#cut)">
+        <rect width="120" height="34" fill="var(--flag-red)"/>
+        <rect y="34" width="120" height="26" fill="var(--flag-white)"/>
+        <rect y="60" width="120" height="36" fill="var(--flag-blue)"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<canvas id="snow" aria-hidden="true" hidden></canvas>
+<div class="slinger" aria-hidden="true">
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+  <svg viewBox="0 0 120 96"><path d="M0 8H120" stroke="var(--string)" stroke-width="2"/><g class="sheet"><use href="#vlag" width="120" height="96"/></g></svg>
+</div>
+<main>
+  <h1>Is het vette nek woensdag?</h1>
+  <div id="answer"><span id="word">…</span><svg id="hat" viewBox="0 0 100 74" aria-hidden="true" hidden>
+    <path fill="#d3202f" d="M18 58C20 30 36 6 60 6C82 6 96 22 97 42C88 32 80 30 74 31C80 40 83 48 84 58Z"/>
+    <path fill="none" stroke="#9c1220" stroke-width="3" stroke-linecap="round" d="M74 31C70 26 64 23 58 23"/>
+    <g fill="#fff" stroke="var(--hat-line)" stroke-width="1.5">
+      <circle cx="95" cy="46" r="9"/>
+      <rect x="9" y="52" width="84" height="19" rx="9.5"/>
+    </g>
+  </svg></div>
+  <p id="sub"></p>
+  <div id="timer" role="timer">
+    <div class="unit"><b id="d">0</b><span>dagen</span></div>
+    <div class="unit"><b id="h">00</b><span>uur</span></div>
+    <div class="unit"><b id="m">00</b><span>min</span></div>
+    <div class="unit"><b id="s">00</b><span>sec</span></div>
+  </div>
+</main>
+<footer>Tijdzone: Europe/Amsterdam</footer>
+
+<script>
+  const TZ = 'Europe/Amsterdam';
+  const WEDNESDAY = 3; // 0 = zondag
+
+  const fmt = new Intl.DateTimeFormat('en-GB', {
+    timeZone: TZ, hourCycle: 'h23',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit'
+  });
+
+  // Amsterdam wall-clock time for an instant, expressed as a UTC timestamp.
+  function wall(ms) {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second);
+  }
+
+  // Real instant at which Amsterdam reaches the given wall-clock time (DST-safe).
+  function instantFor(wallMs) {
+    let guess = wallMs - (wall(wallMs) - wallMs);
+    guess = wallMs - (wall(guess) - guess);
+    return guess;
+  }
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+
+  const canvas = $('snow');
+  const ctx = canvas.getContext('2d');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  let flakes = [], snowing = false, frame = 0, last = 0;
+
+  function layoutSnow() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = innerWidth * dpr;
+    canvas.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(160, Math.round(innerWidth * innerHeight / 7000));
+    // Positions are fractions of the window, so resizing keeps the flakes in place.
+    while (flakes.length < count) {
+      const depth = Math.random();
+      flakes.push({ x: Math.random(), y: Math.random(), r: 1.2 + depth * 2.6, speed: 18 + depth * 38, phase: Math.random() * 6.28 });
+    }
+    flakes.length = count;
+    drawSnow();
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--snow');
+    for (const f of flakes) {
+      ctx.globalAlpha = 0.35 + f.r / 7;
+      ctx.beginPath();
+      ctx.arc(f.x * innerWidth + Math.sin(f.phase) * 14, f.y * (innerHeight + 10) - 5, f.r, 0, 7);
+      ctx.fill();
+    }
+  }
+
+  function fall(t) {
+    const dt = Math.min(0.05, (t - last) / 1000);
+    last = t;
+    for (const f of flakes) {
+      f.phase += dt * 0.8;
+      f.y += f.speed * dt / innerHeight;
+      if (f.y > 1) { f.y = 0; f.x = Math.random(); }
+    }
+    drawSnow();
+    frame = requestAnimationFrame(fall);
+  }
+
+  function setSnow(on) {
+    if (on === snowing) return;
+    snowing = on;
+    canvas.hidden = !on;
+    cancelAnimationFrame(frame);
+    if (!on) return;
+    layoutSnow();
+    if (!calm.matches) frame = requestAnimationFrame(fall); // reduced motion: flakes hang still
+  }
+
+  addEventListener('resize', () => { if (snowing) layoutSnow(); });
+  dark.addEventListener('change', () => { if (snowing) drawSnow(); });
+  calm.addEventListener('change', () => { if (snowing) { setSnow(false); setSnow(true); } });
+
+  function tick() {
+    const now = Date.now();
+    const w = new Date(wall(now));
+    const dow = w.getUTCDay();
+    const midnight = Date.UTC(w.getUTCFullYear(), w.getUTCMonth(), w.getUTCDate());
+    const isWednesday = dow === WEDNESDAY;
+
+    const FRITUUR = (11 * 60 + 45) * 60000; // 11:45, Sander vertrekt naar de frituurboer
+
+    // Wednesday: count down to 11:45. Other days: count down to next Wednesday 00:00.
+    const target = isWednesday
+      ? instantFor(midnight + FRITUUR)
+      : instantFor(midnight + ((WEDNESDAY - dow + 7) % 7) * 86400000);
+    const left = Math.max(0, Math.floor((target - now) / 1000));
+    const sanderGone = isWednesday && left === 0;
+
+    $('word').textContent = isWednesday ? 'JA!' : 'NEE.';
+    $('answer').className = isWednesday ? 'yes' : 'no';
+    $('sub').textContent = isWednesday
+      ? (sanderGone ? 'Sander is richting de frituurboer. 🍟' : 'Sander vertrekt naar de frituurboer over:')
+      : (dow === 2 ? 'Morgen! Nog even volhouden:' : 'Nog even wachten op vette nek woensdag:');
+    document.title = isWednesday ? 'JA! Het is vette nek woensdag' : 'Is het vette nek woensdag?';
+
+    // Snow and santa hat: 1 December up to and including 6 January.
+    const month = w.getUTCMonth();
+    const festive = month === 11 || (month === 0 && w.getUTCDate() <= 6);
+    $('hat').toggleAttribute('hidden', !festive); // SVG has no .hidden property
+    setSnow(festive);
+
+    $('timer').hidden = sanderGone;
+    $('d').parentElement.hidden = isWednesday;
+    $('d').textContent = Math.floor(left / 86400);
+    $('h').textContent = pad(Math.floor(left / 3600) % 24);
+    $('m').textContent = pad(Math.floor(left / 60) % 60);
+    $('s').textContent = pad(left % 60);
+  }
+
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
